@@ -15,12 +15,24 @@ ranges.forEach((str,g)=>str.split(' ').filter(Boolean).forEach(pair=>{
 }))
 const styleOf=p=>groups.get(p.id-1000)??3
 
-// Each sheet is four columns wide. Its final row is padded with white space.
+// Directional light on the frosted glass, chosen by the first two scent notes.
+const pigments=[
+ ['#f7cb55','#ff9651','#ffd176'],['#f497ac','#ed9fb8','#dda3d3'],
+ ['#adc6e2','#e6c4b5','#bcb9e7'],['#bc8d70','#a5b89a','#d09d72'],
+ ['#78b397','#b5ce86','#84c4ad'],['#58bbce','#68a9de','#73cacd'],
+ ['#ff9c74','#d280aa','#f5ad82'],['#e2a959','#c98e66','#efaf91'],
+ ['#da8b52','#cc805c','#d6a07c'],['#956d87','#817ba7','#a88b7f']
+]
+const glowByName={'장미':'#ee809e','배':'#c1cc78','복숭아':'#ff9b72','레몬':'#f6d445','라임':'#b0cf66','바닐라':'#ffcd82','무화과':'#92b69b','라벤더':'#9982da','아이리스·바이올렛':'#ab8bd3','체리':'#ce5278','작약':'#fb9eb8','핑크 페퍼':'#f38387','커피':'#b28165','녹차':'#9dbc80','자몽':'#ff8d72','화이트 머스크':'#a5c6e0','네롤리':'#ffbc60','오렌지 블러섬':'#ffd190','블랙베리·블랙커런트':'#a670c3','민트':'#64c6b4','코튼':'#90bce1','장작·훈연':'#aa7868','후추':'#86789b','담뱃잎':'#b37452','가죽':'#916580','라일락':'#b59cdb'}
 function artwork(p){
  const id=p.id-1000, sheet=Math.floor(id/20), k=id%20, rows=sheet===11?2:5
  const x=(k%4)*100/3, y=Math.floor(k/4)*100/(rows-1)
- return '<i class="watercolor" aria-hidden="true" style="background-image:url(art/plate'+sheet+'.webp);background-size:400% '+(rows*100)+'%;background-position:'+x+'% '+y+'%"></i>'
+ const hues=p.a.slice(0,2).map((key,j)=>glowByName[key]||pigments[info[key].i][(id+j)%3])
+ const side=(id*7%13)<6
+ const light='--tint:'+hues[0]+';--glow:'+(hues[1]||hues[0])+';--lx:'+(side?8:92)+'%;--rx:'+(side?90:10)+'%;--ly:'+(id*31%60)+'%;--slope:'+(side?124+id%26:218-id%18)+'deg;--strength:'+(0.48+id%4*.06).toFixed(2)
+ return '<i class="watercolor ray'+(id%4)+'" aria-hidden="true" style="background-image:url(art/light'+sheet+'.webp);background-size:400% '+(rows*100)+'%;background-position:'+x+'% '+y+'%;'+light+'"></i>'
 }
+
 const cover=[55,80,218,34,12,45]
 let modeView=0,facet=-1
 function explore(mode,index=-1){
