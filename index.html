@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ㅅscent | 시옷센트</title>
+<link rel="icon" href="siot.svg"><link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+<div class="opening" aria-hidden="true" onclick="this.classList.remove('play')">
+<svg viewBox="0 0 320 200" class="prism">
+ <defs>
+ <linearGradient id="cut" x2=".85" y2=".4"><stop stop-color="#5984a0"/><stop offset=".25" stop-color="white"/><stop offset=".42" stop-color="#b7e6f9"/><stop offset=".55" stop-color="#5c8fac"/><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="#7cb1d1"/></linearGradient>
+ <radialGradient id="pearl" cx=".35" cy=".25" r=".76"><stop stop-color="white"/><stop offset=".22" stop-color="#bbddf4"/><stop offset=".64" stop-color="#669fca"/><stop offset=".86" stop-color="#fafdff"/><stop offset="1" stop-color="#5b8eb5"/></radialGradient>
+ <g id="siot" stroke="white" stroke-width=".85">
+ <path fill="url(#cut)" d="M44 0H58Q58 39 96 62L86 73Q60 58 49 34Q36 61 7 74L0 65Q42 42 44 0Z"/>
+ <path fill="#5585a5" opacity=".4" d="M49 34L51 9Q42 52 4 69L7 74Q36 61 49 34Z"/>
+ <path fill="#e8f9ff" opacity=".6" d="M51 9L58 0Q58 39 96 62L90 67Q57 47 51 9Z"/></g>
+ </defs>
+ <g class="join left"><use href="#siot" x="61" y="22"/></g>
+ <g class="join right"><use href="#siot" x="163" y="22"/></g>
+ <path class="dew" fill="url(#pearl)" stroke="white" d="M160 82C158 91 150 99 150 105a10 10 0 0 0 20 0C170 99 162 91 160 82Z"/>
+ <g fill="none" stroke="white" stroke-width="2"><ellipse class="wave" cx="160" cy="161" rx="125" ry="17"/><ellipse class="wave inner" cx="160" cy="161" rx="94" ry="12"/></g>
+</svg>
+<span><img src="wordmark.svg" alt="ㅅscent"></span><small>세상의 향기, 사람의 취향</small>
+</div>
+<script>
+const opening=document.querySelector('.opening')
+function intro(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ opening.classList.remove('play')
+ void opening.offsetWidth
+ opening.classList.add('play')
+}
+try{if(!sessionStorage.siotIntro){intro();sessionStorage.siotIntro='1'}}catch{}
+opening.addEventListener('animationend',e=>{if(e.animationName==='unveil')opening.classList.remove('play')})
+</script>
+<header><button class="logo" aria-label="ㅅ센트, 시옷센트 홈" onclick="window.scrollTo(0,0);intro()"><img src="wordmark.svg" alt="ㅅscent"></button><nav><button onclick="quizStart()">취향 테스트</button><button onclick="explore(0)">향으로 찾기</button><button onclick="explore(1)">바틀로 찾기</button><button onclick="explore(2)">브랜드로 찾기</button></nav><div class="row"><button aria-label="검색" onclick="searchOpen()" id="searchIcon"></button><button aria-label="찜 목록" id="heartIcon" onclick="browse(true)"></button><button aria-label="메뉴" id="menu" onclick="menuOpen()"></button></div></header>
+<section><div class="photo"></div><div class="copy"><div class="eyebrow"><span class="star"></span> <span class="kr">시옷센트</span><span class="rule"></span>SCENT CURATION</div><h1>Find Your<br><i>Signature</i> Scent</h1><p>일상의 기억에서 나만의 향을 찾아보세요.</p><button class="primary" onclick="quizStart()" id="start">향 취향 테스트 시작하기</button></div></section>
+<main id="collection"><div id="discover"></div><div id="choices"></div><div class="heading"><h2 id="title"></h2><button class="outline" onclick="editor()" id="edit"></button></div>
+<div id="prefs"></div>
+<div class="bar"><div id="tabs"></div><div class="row tools"><button onclick="filters()" id="filter"></button><select aria-label="정렬" onchange="s.sort=this.selectedIndex;draw()" id="order"><option>가격 높은 순</option><option>취향순</option><option>가격 낮은 순</option></select></div></div>
+<p id="summary" class="sub" aria-live="polite"></p><div id="status"></div><div id="grid"></div></main>
+<footer><img class="signature" src="wordmark.svg" alt="ㅅscent">　시옷센트<br>세상의 향기, 사람의 취향.<br>바틀은 시옷센트의 자체 일러스트로 실물과 다릅니다. 가격은 제공된 목록의 참고가입니다. 취향과 찜은 이 브라우저에만 저장돼요.</footer>
+<dialog id="d"><button aria-label="닫기" class="close" onclick="shut()">×</button><div id="panel"></div></dialog><div id="toast" role="status"></div>
+<script src="catalog.js"></script><script src="data.js"></script><script src="sources.js"></script><script src="notes.js"></script><script src="bottles.js"></script><script src="app.js"></script></html>
