@@ -143,3 +143,14 @@ nav button,.bar button,.outline,select{font-weight:490;letter-spacing:-.015em}
 .zoom span{height:34px;width:34px}
 @media(max-width:1050px){nav{gap:18px}nav button{font-size:14px}}
 @media(max-width:820px){.bChoices{grid-template-columns:repeat(3,1fr);gap:7px}.bChoices strong{font-size:12px}.bChoices i{font-size:17px}.bChoices button{padding-bottom:10px}#discover{justify-content:space-between;gap:3px}nav{display:none}}
+
+.watercolor{display:block;aspect-ratio:1;flex:none;background-repeat:no-repeat;mix-blend-mode:multiply;transition:transform .55s cubic-bezier(.2,.72,.2,1)}
+.pic .watercolor{width:80%;margin-top:4%}
+.pic,.zoom{background:radial-gradient(ellipse at 50% 42%,#fff 18%,#f8fafc 64%,#edf2f6)}
+.zoom .watercolor{width:min(90%,30dvh,296px)}
+.zoom.large .watercolor{width:min(100%,63dvh,514px)}
+.line .watercolor{width:54px}
+.bChoices .watercolor{width:min(95%,clamp(82px,9vw,140px));padding:0}
+.card:hover .watercolor{transform:translateY(-2%) scale(1.06)}
+.bChoices button:hover .watercolor,.bChoices button[aria-pressed=true] .watercolor{transform:translateY(-3px) rotate(3deg)}
+@media(prefers-reduced-motion:reduce){.watercolor{transition:none}}
